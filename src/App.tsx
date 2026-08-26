@@ -12,6 +12,15 @@ function getRandomDelay() {
   );
 }
 
+function getResultMessage(time: number) {
+  if (time < 150) return "WHAT ARE YOU?!";
+  if (time < 180) return "ABSURD.";
+  if (time < 220) return "SPEED DEMON.";
+  if (time < 300) return "NOT BAD.";
+  if (time < 400) return "YOUR BRAIN BUFFERED.";
+  return "DID YOU FALL ASLEEP?";
+}
+
 function App() {
   const [gameState, setGameState] = useState<GameState>("idle");
   const [reactionTime, setReactionTime] = useState<number | null>(null);
@@ -56,9 +65,8 @@ function App() {
         if (readyAtRef.current === null) return;
 
         const elapsed = performance.now() - readyAtRef.current;
-        const roundedTime = Math.round(elapsed);
 
-        setReactionTime(roundedTime);
+        setReactionTime(Math.round(elapsed));
         setGameState("result");
         readyAtRef.current = null;
         return;
@@ -67,10 +75,23 @@ function App() {
   }, [gameState, startGame, clearGameTimeout]);
 
   useEffect(() => {
-    return () => {
-      clearGameTimeout();
-    };
+    return () => clearGameTimeout();
   }, [clearGameTimeout]);
+
+  useEffect(() => {
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.code !== "Space" || event.repeat) return;
+
+      event.preventDefault();
+      handlePointerDown();
+    };
+
+    window.addEventListener("keydown", handleKeyDown);
+
+    return () => {
+      window.removeEventListener("keydown", handleKeyDown);
+    };
+  }, [handlePointerDown]);
 
   const getContent = () => {
     switch (gameState) {
@@ -78,8 +99,12 @@ function App() {
         return (
           <>
             <span className="eyebrow">REACTION TEST</span>
-            <h1>HOW FAST<br />ARE YOU?</h1>
-            <p className="hint">CLICK ANYWHERE TO START</p>
+            <h1>
+              HOW FAST
+              <br />
+              ARE YOU?
+            </h1>
+            <p className="hint">CLICK. TAP. SPACE.</p>
           </>
         );
 
@@ -95,7 +120,7 @@ function App() {
         return (
           <>
             <h1 className="now-text">NOW!</h1>
-            <p className="hint">CLICK!</p>
+            <p className="hint">CLICK! TAP! SPACE!</p>
           </>
         );
 
@@ -109,15 +134,13 @@ function App() {
               <span className="result-unit">MS</span>
             </div>
 
-            <p className="result-message">
-              {reactionTime !== null && reactionTime < 180
-                ? "OKAY, SPEED DEMON."
-                : reactionTime !== null && reactionTime < 250
-                  ? "NOT BAD."
-                  : "YOU CAN DO BETTER."}
-            </p>
+            {reactionTime !== null && (
+              <p className="result-message">
+                {getResultMessage(reactionTime)}
+              </p>
+            )}
 
-            <p className="hint">CLICK TO GO AGAIN</p>
+            <p className="hint">BEAT IT. <br/> CLICK. TAP. SPACE.</p>
           </>
         );
 
@@ -126,7 +149,7 @@ function App() {
           <>
             <h1 className="false-start-text">TOO SOON!</h1>
             <p className="hint">YOU FLINCHED.</p>
-            <p className="hint secondary">CLICK TO TRY AGAIN</p>
+            <p className="hint secondary">CLICK. TAP. SPACE. <br /> TO TRY AGAIN</p>
           </>
         );
     }
@@ -139,12 +162,9 @@ function App() {
     >
       <div className="noise" />
 
-      <section className="content">
-        {getContent()}
-      </section>
+      <section className="content">{getContent()}</section>
 
       <footer>
-        <span>WEB CRUMBS #02</span>
         <span>DON'T FLINCH ⚡</span>
       </footer>
     </main>

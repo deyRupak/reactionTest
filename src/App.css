@@ -41,8 +41,8 @@ body {
   touch-action: manipulation;
 
   transition:
-    background-color 180ms ease,
-    color 180ms ease;
+    background-color 100ms ease,
+    color 100ms ease;
 }
 
 .game--idle {
@@ -111,21 +111,26 @@ h1 {
   opacity: 0.5;
 }
 
-/* WAIT */
+/* WAIT — tension builds without revealing a countdown */
 
 .wait-text {
   animation:
-    waitStretch 1.8s ease-in-out infinite alternate,
-    waitShake 0.8s ease-in-out infinite;
+    waitStretch 1.2s ease-in-out infinite alternate,
+    waitShake 0.55s steps(2) infinite;
+  transform-origin: center;
 }
 
 @keyframes waitStretch {
-  from {
-    transform: scaleX(0.94);
+  0% {
+    transform: scaleX(0.92) scaleY(1);
   }
 
-  to {
-    transform: scaleX(1.08);
+  50% {
+    transform: scaleX(1.02) scaleY(0.98);
+  }
+
+  100% {
+    transform: scaleX(1.1) scaleY(1.03);
   }
 }
 
@@ -135,32 +140,47 @@ h1 {
     translate: 0 0;
   }
 
-  25% {
-    translate: -1px 0;
+  20% {
+    translate: -2px 1px;
   }
 
-  50% {
-    translate: 1px 1px;
+  40% {
+    translate: 2px -1px;
   }
 
-  75% {
-    translate: 0 -1px;
+  60% {
+    translate: -1px -2px;
+  }
+
+  80% {
+    translate: 2px 1px;
   }
 }
 
-/* NOW */
+/* NOW — impact */
 
 .now-text {
-  animation: nowImpact 350ms cubic-bezier(0.16, 1.4, 0.3, 1);
+  animation: nowImpact 420ms cubic-bezier(0.16, 1.5, 0.3, 1);
+  transform-origin: center;
+}
+
+.game--ready .content {
+  animation: readyImpact 180ms ease-out;
 }
 
 @keyframes nowImpact {
   0% {
-    transform: scale(1.6) rotate(-3deg);
+    transform: scale(1.8) rotate(-5deg);
+    opacity: 0;
   }
 
-  65% {
-    transform: scale(0.94) rotate(1deg);
+  35% {
+    transform: scale(0.88) rotate(2deg);
+    opacity: 1;
+  }
+
+  70% {
+    transform: scale(1.12) rotate(-1deg);
   }
 
   100% {
@@ -168,29 +188,44 @@ h1 {
   }
 }
 
-/* RESULT */
+@keyframes readyImpact {
+  0% {
+    transform: scale(0.96);
+  }
 
-.result {
-  display: flex;
-  align-items: baseline;
-  justify-content: center;
+  45% {
+    transform: scale(1.025);
+  }
 
-  line-height: 0.8;
+  100% {
+    transform: scale(1);
+  }
 }
+
+/* RESULT */
 
 .result-number {
   font-family: "Archivo Black", sans-serif;
   font-size: clamp(7rem, 25vw, 18rem);
   letter-spacing: -0.08em;
 
-  animation: resultImpact 450ms cubic-bezier(0.16, 1.4, 0.3, 1);
+  animation: resultImpact 500ms cubic-bezier(0.16, 1.4, 0.3, 1);
 }
 
-.result-unit {
-  margin-left: 0.5rem;
+@keyframes resultImpact {
+  0% {
+    transform: scale(1.5) rotate(-2deg);
+    opacity: 0;
+  }
 
-  font-size: clamp(1rem, 2vw, 1.5rem);
-  font-weight: 700;
+  60% {
+    transform: scale(0.94) rotate(0.5deg);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
 }
 
 .result-message {
@@ -199,21 +234,19 @@ h1 {
   font-family: "Archivo Black", sans-serif;
   font-size: clamp(1rem, 2vw, 1.5rem);
   letter-spacing: -0.03em;
+
+  animation: messageAppear 300ms 120ms both ease-out;
 }
 
-@keyframes resultImpact {
-  0% {
-    transform: scale(1.5);
+@keyframes messageAppear {
+  from {
     opacity: 0;
+    transform: translateY(8px);
   }
 
-  70% {
-    transform: scale(0.96);
+  to {
     opacity: 1;
-  }
-
-  100% {
-    transform: scale(1);
+    transform: translateY(0);
   }
 }
 
