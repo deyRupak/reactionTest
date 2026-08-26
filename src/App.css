@@ -1,0 +1,319 @@
+@import url("https://fonts.googleapis.com/css2?family=Archivo+Black&family=Space+Mono:wght@400;700&display=swap");
+
+:root {
+  font-family: "Space Mono", monospace;
+  color: #111;
+  background: #f4e900;
+  font-synthesis: none;
+  text-rendering: optimizeLegibility;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html,
+body,
+#root {
+  width: 100%;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  overflow: hidden;
+}
+
+.game {
+  position: relative;
+  width: 100vw;
+  height: 100dvh;
+  min-height: 500px;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  overflow: hidden;
+  cursor: pointer;
+  user-select: none;
+  -webkit-user-select: none;
+  touch-action: manipulation;
+
+  transition:
+    background-color 180ms ease,
+    color 180ms ease;
+}
+
+.game--idle {
+  background: #f4e900;
+}
+
+.game--waiting {
+  background: #ff6b35;
+}
+
+.game--ready {
+  background: #7cff00;
+}
+
+.game--result {
+  background: #7c4dff;
+  color: #fff;
+}
+
+.game--false-start {
+  background: #111;
+  color: #fff;
+}
+
+.content {
+  position: relative;
+  z-index: 2;
+
+  width: min(90vw, 1100px);
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+
+  text-align: center;
+}
+
+.eyebrow {
+  margin-bottom: 1.5rem;
+
+  font-size: clamp(0.65rem, 1vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.2em;
+}
+
+h1 {
+  margin: 0;
+
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(4rem, 15vw, 12rem);
+  line-height: 0.82;
+  letter-spacing: -0.07em;
+}
+
+.hint {
+  margin: 2rem 0 0;
+
+  font-size: clamp(0.65rem, 1.2vw, 0.9rem);
+  font-weight: 700;
+  letter-spacing: 0.12em;
+}
+
+.secondary {
+  margin-top: 0.75rem;
+  opacity: 0.5;
+}
+
+/* WAIT */
+
+.wait-text {
+  animation:
+    waitStretch 1.8s ease-in-out infinite alternate,
+    waitShake 0.8s ease-in-out infinite;
+}
+
+@keyframes waitStretch {
+  from {
+    transform: scaleX(0.94);
+  }
+
+  to {
+    transform: scaleX(1.08);
+  }
+}
+
+@keyframes waitShake {
+  0%,
+  100% {
+    translate: 0 0;
+  }
+
+  25% {
+    translate: -1px 0;
+  }
+
+  50% {
+    translate: 1px 1px;
+  }
+
+  75% {
+    translate: 0 -1px;
+  }
+}
+
+/* NOW */
+
+.now-text {
+  animation: nowImpact 350ms cubic-bezier(0.16, 1.4, 0.3, 1);
+}
+
+@keyframes nowImpact {
+  0% {
+    transform: scale(1.6) rotate(-3deg);
+  }
+
+  65% {
+    transform: scale(0.94) rotate(1deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* RESULT */
+
+.result {
+  display: flex;
+  align-items: baseline;
+  justify-content: center;
+
+  line-height: 0.8;
+}
+
+.result-number {
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(7rem, 25vw, 18rem);
+  letter-spacing: -0.08em;
+
+  animation: resultImpact 450ms cubic-bezier(0.16, 1.4, 0.3, 1);
+}
+
+.result-unit {
+  margin-left: 0.5rem;
+
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  font-weight: 700;
+}
+
+.result-message {
+  margin: 1.5rem 0 0;
+
+  font-family: "Archivo Black", sans-serif;
+  font-size: clamp(1rem, 2vw, 1.5rem);
+  letter-spacing: -0.03em;
+}
+
+@keyframes resultImpact {
+  0% {
+    transform: scale(1.5);
+    opacity: 0;
+  }
+
+  70% {
+    transform: scale(0.96);
+    opacity: 1;
+  }
+
+  100% {
+    transform: scale(1);
+  }
+}
+
+/* FALSE START */
+
+.false-start-text {
+  animation: falseStart 300ms ease-out;
+}
+
+@keyframes falseStart {
+  0% {
+    transform: scale(0.7) rotate(-4deg);
+  }
+
+  60% {
+    transform: scale(1.08) rotate(2deg);
+  }
+
+  100% {
+    transform: scale(1) rotate(0);
+  }
+}
+
+/* FOOTER */
+
+footer {
+  position: absolute;
+  z-index: 3;
+
+  left: 1.5rem;
+  right: 1.5rem;
+  bottom: 1.25rem;
+
+  display: flex;
+  justify-content: space-between;
+
+  font-size: 0.65rem;
+  font-weight: 700;
+  letter-spacing: 0.08em;
+}
+
+/* SUBTLE TEXTURE */
+
+.noise {
+  position: absolute;
+  inset: -50%;
+
+  z-index: 1;
+
+  pointer-events: none;
+
+  opacity: 0.04;
+
+  background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 180 180' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='4' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23noise)' opacity='.8'/%3E%3C/svg%3E");
+
+  animation: noiseMove 0.2s steps(2) infinite;
+}
+
+@keyframes noiseMove {
+  0% {
+    transform: translate(0, 0);
+  }
+
+  25% {
+    transform: translate(2%, -1%);
+  }
+
+  50% {
+    transform: translate(-1%, 2%);
+  }
+
+  75% {
+    transform: translate(1%, 1%);
+  }
+
+  100% {
+    transform: translate(-2%, -1%);
+  }
+}
+
+/* MOBILE */
+
+@media (max-width: 600px) {
+  .game {
+    min-height: 100dvh;
+  }
+
+  h1 {
+    font-size: clamp(4rem, 20vw, 7rem);
+  }
+
+  .result-number {
+    font-size: clamp(6rem, 28vw, 10rem);
+  }
+
+  footer {
+    left: 1rem;
+    right: 1rem;
+    bottom: 1rem;
+
+    font-size: 0.55rem;
+  }
+}
